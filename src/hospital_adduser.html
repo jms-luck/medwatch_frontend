@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage User</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .form-container {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MEdWATCH AI</h1>
+    </header>
+    <nav>
+        <a href="hospital_index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="hospital_user.html">Manage User</a>
+    </nav>
+    <main>
+        <section>
+            <h2>Add New User</h2>
+            <div class="form-container">
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name:</label>
+                        <input type="text" id="patientName" name="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientId">Patient ID:</label>
+                        <input type="text" id="patientId" name="patientId" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age:</label>
+                        <input type="number" id="patientAge" name="patientAge" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientGender">Gender:</label>
+                        <input type="text" id="patientGender" name="patientGender">
+                    </div>
+                    <div class="form-group">
+                        <label for="rtspUrl">RTSP URL:</label>
+                        <input type="text" id="rtspUrl" name="rtspUrl" placeholder="rtsp://..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rtspPassword">RTSP Password:</label>
+                        <input type="password" id="rtspPassword" name="rtspPassword" required>
+                    </div>
+                    <button type="submit">Add User</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 MEdWATCH AI. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+<script>
+    document.getElementById('userForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const userData = {
+            patientName: document.getElementById('patientName').value,
+            patientId: document.getElementById('patientId').value,
+            patientAge: document.getElementById('patientAge').value,
+            patientGender: document.getElementById('patientGender').value,
+            rtspUrl: document.getElementById('rtspUrl').value,
+            rtspPassword: document.getElementById('rtspPassword').value
+        };
+        console.log('User Data:', userData);
+        alert('User added successfully!');
+        this.reset();
+    });
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('Welcome to MEdWATCH AI');
+    } else if ('Notification' in window && Notification.permission !== 'denied') {
+        Notification.requestPermission().then(permission => {
+            if (permission === 'granted') {
+                new Notification('Welcome to MEdWATCH AI');
+            }
+        });
+    }
+</script>

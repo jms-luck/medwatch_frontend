@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>MEdWATCH AI</h1>
+    </header>
+    <nav>
+        <a href="hospital_index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="hospital_user.html">Manage User</a>
+    </nav>
+    <main>
+        <section>
+            <h2>Hello!</h2>
+            <p>This is a simple home page template.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 MEdWATCH AI. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+<script>
+    if ('Notification' in window) {
+        if (Notification.permission === 'granted') {
+            new Notification('Welcome to MEdWATCH AI');
+        } else if (Notification.permission !== 'denied') {
+            Notification.requestPermission().then(permission => {
+                if (permission === 'granted') {
+                    new Notification('Welcome to MEdWATCH AI');
+                }
+            });
+        }
+    }
+</script>

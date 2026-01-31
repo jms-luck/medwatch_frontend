@@ -1,0 +1,4 @@
+pymysql
+pyodbc
+dotenv
+azure-ai-openai

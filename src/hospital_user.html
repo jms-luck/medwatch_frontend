@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage User</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .add-user-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .add-user-btn:hover {
+            background-color: #218838;
+        }
+        .users-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>MEdWATCH AI</h1>
+            <a href="hospital_adduser.html" class="add-user-btn">+ Add User</a>
+        </div>
+    </header>
+    <nav>
+        <a href="hospital_index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="hospital_user.html">Manage User</a>
+    </nav>
+    <main>
+        <section class="users-container">
+            <h2>All Users</h2>
+            <table id="usersTable">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Patient ID</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>RTSP URL</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 MEdWATCH AI. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+<script>
+    function loadUsers() {
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const tableBody = document.getElementById('usersTableBody');
+        tableBody.innerHTML = '';
+        
+        users.forEach(user => {
+            const row = `<tr>
+                <td>${user.patientName}</td>
+                <td>${user.patientId}</td>
+                <td>${user.patientAge}</td>
+                <td>${user.patientGender}</td>
+                <td>${user.rtspUrl}</td>
+            </tr>`;
+            tableBody.innerHTML += row;
+        });
+    }
+    
+    loadUsers();
+</script>
